@@ -1,0 +1,9 @@
+<footer>
+    <div class="mdc-layout-grid">
+        <div class="mdc-layout-grid__inner">
+            <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-12 text-center">
+                © {{ date('Y') }} Fluffy Lab
+            </div>
+        </div>
+    </div>
+</footer>
