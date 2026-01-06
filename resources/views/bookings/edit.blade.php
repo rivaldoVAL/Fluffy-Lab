@@ -41,17 +41,14 @@
                             </div>
                         </div>
 
-                        {{-- Status --}}
+                        {{-- Status (TANPA CANCELLED) --}}
                         <div class="mb-4">
-                            <select name="status" class="pink-select">
-                                <option value="pending" {{ $booking->status == 'pending' ? 'selected' : '' }}>
+                            <select name="status" class="pink-select" required>
+                                <option value="pending" {{ $booking->status === 'pending' ? 'selected' : '' }}>
                                     Pending
                                 </option>
-                                <option value="completed" {{ $booking->status == 'completed' ? 'selected' : '' }}>
+                                <option value="completed" {{ $booking->status === 'completed' ? 'selected' : '' }}>
                                     Completed
-                                </option>
-                                <option value="cancelled" {{ $booking->status == 'cancelled' ? 'selected' : '' }}>
-                                    Cancelled
                                 </option>
                             </select>
                         </div>

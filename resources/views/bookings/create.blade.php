@@ -38,12 +38,11 @@
                             </div>
                         </div>
 
-                        {{-- Status --}}
+                        {{-- Status (TANPA CANCELLED) --}}
                         <div class="mb-4">
                             <select name="status" class="pink-select" required>
                                 <option value="pending">Pending</option>
                                 <option value="completed">Completed</option>
-                                <option value="cancelled">Cancelled</option>
                             </select>
                         </div>
 
