@@ -21,14 +21,13 @@ class BookingController extends Controller
                 $query->whereHas('pet', function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%");
                 })
-                ->orWhereHas('pet.customer', function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%");
-                })
-                ->orWhere('status', 'like', "%{$search}%");
+                    ->orWhereHas('pet.customer', function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%");
+                    })
+                    ->orWhere('status', 'like', "%{$search}%");
             })
             ->orderBy('booking_date', 'desc')
-            ->paginate(10)
-            ->withQueryString();
+            ->paginate(10);
 
         return view('bookings.index', compact('bookings', 'search'));
     }
@@ -55,17 +54,17 @@ class BookingController extends Controller
 
         $pet = Pet::with('customer')->findOrFail($validated['pet_id']);
 
-        // 🔥 CREATE BOOKING
+        // ✅ CREATE BOOKING (STATUS DEFAULT: PENDING)
         $booking = Booking::create([
-            'customer_id' => $pet->customer_id,
-            'pet_id'      => $pet->id,
-            'booking_date'=> $validated['booking_date'],
-            'status'      => 'pending',
-            'notes'       => $validated['notes'] ?? null,
-            'total_price' => $pet->price, // ⬅️ AMBIL DARI PET
+            'customer_id'  => $pet->customer_id,
+            'pet_id'       => $pet->id,
+            'booking_date' => $validated['booking_date'],
+            'status'       => 'pending',
+            'notes'        => $validated['notes'] ?? null,
+            'total_price'  => $pet->price,
         ]);
 
-        // 🔥 AUTO CREATE TRANSACTION
+        // ✅ AUTO CREATE TRANSACTION
         Transaction::create([
             'booking_id'     => $booking->id,
             'amount'         => $pet->price,
@@ -95,7 +94,7 @@ class BookingController extends Controller
         $validated = $request->validate([
             'pet_id'       => 'required|exists:pets,id',
             'booking_date' => 'required|date',
-            'status'       => 'required|in:pending,completed,cancelled',
+            'status'       => 'required|in:pending,completed', // ❌ cancelled DIHAPUS
             'notes'        => 'nullable|string',
         ]);
 
